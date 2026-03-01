@@ -38,41 +38,40 @@ struct DuplexPrintApp: App {
     }
 
     private func loadPDFWithSecurityScope(_ url: URL) {
-        // Start accessing security-scoped resource IMMEDIATELY
+        print("📂 Loading PDF from URL: \(url.path)")
+
+        // Try to start accessing security-scoped resource (for iCloud/Files app URLs)
         let didStartAccessing = url.startAccessingSecurityScopedResource()
 
+        if didStartAccessing {
+            print("🔓 Security scoped access granted")
+        } else {
+            print("⚠️ Security scoped access not needed (temporary URL or standard access)")
+        }
+
         defer {
-            // Stop access when done
+            // Stop access if it was started
             if didStartAccessing {
                 url.stopAccessingSecurityScopedResource()
             }
         }
 
-        print("🔓 Security scoped access started: \(didStartAccessing)")
+        do {
+            // Read file data SYNCHRONOUSLY
+            print("📖 Reading file data synchronously...")
+            let fileData = try Data(contentsOf: url)
+            print("📦 Successfully read \(fileData.count) bytes from \(url.lastPathComponent)")
 
-        if didStartAccessing {
-            do {
-                // Read file data SYNCHRONOUSLY while security access is active
-                print("📖 Reading file data synchronously...")
-                let fileData = try Data(contentsOf: url)
-                print("📦 Successfully read \(fileData.count) bytes from \(url.lastPathComponent)")
+            let fileName = url.lastPathComponent
 
-                let fileName = url.lastPathComponent
-
-                // Pass data to PrintManager on main thread
-                DispatchQueue.main.async {
-                    self.printManager.loadPDFFromData(fileData: fileData, fileName: fileName)
-                }
-            } catch {
-                print("❌ Error reading file data: \(error.localizedDescription)")
-                DispatchQueue.main.async {
-                    self.printManager.errorMessage = "Cannot read file: \(error.localizedDescription)"
-                }
-            }
-        } else {
+            // Pass data to PrintManager on main thread
             DispatchQueue.main.async {
-                self.printManager.errorMessage = "Unable to access PDF file. Please check file permissions."
-                print("❌ Failed to start accessing security-scoped resource")
+                self.printManager.loadPDFFromData(fileData: fileData, fileName: fileName)
+            }
+        } catch {
+            print("❌ Error reading file data: \(error.localizedDescription)")
+            DispatchQueue.main.async {
+                self.printManager.errorMessage = "Cannot read file: \(error.localizedDescription)"
             }
         }
     }

@@ -20,9 +20,25 @@ struct ContentView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 20) {
-                // Top-right language toggle button
+                // Top navigation bar with back button (done state) and language toggle
                 HStack {
+                    // Back button (only shown in done state)
+                    if case .done = printManager.state {
+                        Button(action: { printManager.reset() }) {
+                            Image(systemName: "chevron.left")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(width: 40, height: 40)
+                                .background(Color.accentColor)
+                                .clipShape(Circle())
+                        }
+                    } else {
+                        Color.clear
+                            .frame(width: 40, height: 40)
+                    }
+
                     Spacer()
+
                     Button(action: { localization.toggleLanguage() }) {
                         Text(localization.currentLanguage == .english ? "中" : "EN")
                             .font(.system(size: 14, weight: .semibold))
@@ -289,18 +305,6 @@ struct ContentView: View {
                 .foregroundColor(.white)
                 .cornerRadius(10)
             }
-
-            Button(action: { printManager.reset() }) {
-                Text(localization.localize("back"))
-                    .font(localization.currentLanguage == .chinese ?
-                        .custom("Microsoft YaHei", size: 16) :
-                        .system(size: 16, weight: .medium))
-                    .frame(maxWidth: .infinity)
-                    .padding(12)
-                    .background(Color(.systemGray6))
-                    .foregroundColor(.accentColor)
-                    .cornerRadius(10)
-            }
         }
         .padding()
         .background(Color(.systemBackground))
@@ -309,8 +313,16 @@ struct ContentView: View {
     }
 
     private func loadPDFWithSecurityScope(_ url: URL) {
-        // Start accessing security-scoped resource IMMEDIATELY
+        print("📂 Loading PDF from file picker: \(url.path)")
+
+        // Try to start accessing security-scoped resource (for iCloud/Files app URLs)
         let didStartAccessing = url.startAccessingSecurityScopedResource()
+
+        if didStartAccessing {
+            print("🔓 Security scoped access granted")
+        } else {
+            print("⚠️ Security scoped access not needed (temporary URL or standard access)")
+        }
 
         defer {
             if didStartAccessing {
@@ -318,24 +330,17 @@ struct ContentView: View {
             }
         }
 
-        print("🔓 Security scoped access started: \(didStartAccessing)")
+        do {
+            // Read file data SYNCHRONOUSLY
+            print("📖 Reading file data synchronously...")
+            let fileData = try Data(contentsOf: url)
+            print("📦 Successfully read \(fileData.count) bytes from \(url.lastPathComponent)")
 
-        if didStartAccessing {
-            do {
-                // Read file data SYNCHRONOUSLY while security access is active
-                print("📖 Reading file data synchronously...")
-                let fileData = try Data(contentsOf: url)
-                print("📦 Successfully read \(fileData.count) bytes from \(url.lastPathComponent)")
-
-                let fileName = url.lastPathComponent
-                printManager.loadPDFFromData(fileData: fileData, fileName: fileName)
-            } catch {
-                print("❌ Error reading file data: \(error.localizedDescription)")
-                printManager.errorMessage = "Cannot read file: \(error.localizedDescription)"
-            }
-        } else {
-            printManager.errorMessage = "Unable to access PDF file. Please check file permissions."
-            print("❌ Failed to start accessing security-scoped resource")
+            let fileName = url.lastPathComponent
+            printManager.loadPDFFromData(fileData: fileData, fileName: fileName)
+        } catch {
+            print("❌ Error reading file data: \(error.localizedDescription)")
+            printManager.errorMessage = "Cannot read file: \(error.localizedDescription)"
         }
     }
 }
