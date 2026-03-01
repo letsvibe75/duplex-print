@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0078FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0066EB;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Blue gradient background -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#blueGradient)" rx="220" ry="220"/>
+
+  <!-- Bottom paper sheet (static) -->
+  <g transform="translate(150, 350)">
+    <rect x="0" y="120" width="340" height="280" fill="white" stroke="white" stroke-width="20" rx="20" ry="20" opacity="0.8"/>
+
+    <!-- Paper lines to indicate it's paper -->
+    <line x1="30" y1="180" x2="310" y2="180" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+    <line x1="30" y1="240" x2="310" y2="240" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+    <line x1="30" y1="300" x2="280" y2="300" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Top paper sheet (rotating) - tilted -->
+  <g transform="translate(450, 200) rotate(-25)">
+    <rect x="0" y="0" width="340" height="280" fill="white" stroke="white" stroke-width="20" rx="20" ry="20"/>
+
+    <!-- Paper lines -->
+    <line x1="30" y1="60" x2="310" y2="60" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+    <line x1="30" y1="120" x2="310" y2="120" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+    <line x1="30" y1="180" x2="280" y2="180" stroke="#0078FF" stroke-width="16" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Large flip arrow -->
+  <g transform="translate(280, 380)">
+    <!-- Arrow curve (flip direction) -->
+    <path d="M 120 80 Q 180 40 260 100"
+          fill="none" stroke="white" stroke-width="45" stroke-linecap="round"/>
+
+    <!-- Arrow head -->
+    <g transform="translate(260, 100)">
+      <!-- Arrow tip point -->
+      <polygon points="0,0 -60,-45 -40,-20" fill="white"/>
+    </g>
+  </g>
+
+  <!-- "2" indicator for duplex (subtle) -->
+  <text x="850" y="750" font-family="Arial, sans-serif" font-size="140" font-weight="bold" fill="white" opacity="0.15">
+    2
+  </text>
+</svg>

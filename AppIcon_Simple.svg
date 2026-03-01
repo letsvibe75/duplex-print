@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0078FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0066EB;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Blue gradient background -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#blueGradient)" rx="220" ry="220"/>
+
+  <!-- Simple Printer Icon -->
+  <g transform="translate(200, 250)">
+    <!-- Printer main box -->
+    <rect x="0" y="0" width="460" height="340" fill="none" stroke="white" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" rx="30" ry="30"/>
+
+    <!-- Top panel (control area) -->
+    <rect x="35" y="30" width="390" height="70" fill="none" stroke="white" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" rx="15" ry="15"/>
+
+    <!-- Paper output slot -->
+    <rect x="50" y="140" width="360" height="60" fill="white" stroke="white" stroke-width="0" rx="10" ry="10"/>
+
+    <!-- Paper coming out (two sheets) -->
+    <!-- Back paper -->
+    <rect x="20" y="200" width="200" height="140" fill="none" stroke="white" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" rx="12" ry="12" opacity="0.6"/>
+
+    <!-- Front paper -->
+    <rect x="80" y="180" width="200" height="140" fill="none" stroke="white" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" rx="12" ry="12"/>
+
+    <!-- Curved arrow showing flip/duplex -->
+    <path d="M 350 260 Q 420 280 420 360" fill="none" stroke="white" stroke-width="26" stroke-linecap="round"/>
+    <!-- Arrow head -->
+    <path d="M 420 360 L 398 330 L 408 348" fill="white" stroke="white" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+</svg>

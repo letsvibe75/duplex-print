@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Blue gradient background -->
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0078FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0066EB;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#blueGradient)" rx="200" ry="200"/>
+
+  <!-- PRINTER SECTION (TOP) -->
+  <!-- Printer body -->
+  <rect x="312" y="80" width="400" height="240" fill="none" stroke="white" stroke-width="20" rx="30" ry="30"/>
+
+  <!-- Paper lines inside printer -->
+  <line x1="380" y1="150" x2="644" y2="150" stroke="white" stroke-width="16" stroke-linecap="round"/>
+  <line x1="380" y1="220" x2="644" y2="220" stroke="white" stroke-width="16" stroke-linecap="round"/>
+  <line x1="380" y1="290" x2="644" y2="290" stroke="white" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Paper coming out of printer -->
+  <rect x="320" y="340" width="384" height="70" fill="none" stroke="white" stroke-width="18" rx="20" ry="20"/>
+
+  <!-- HAND FLIPPING SECTION (BOTTOM) -->
+  <!-- Back paper sheet -->
+  <rect x="312" y="520" width="400" height="280" fill="none" stroke="white" stroke-width="18" rx="25" ry="25"/>
+
+  <!-- Front paper sheet being flipped -->
+  <rect x="312" y="450" width="400" height="280" fill="white" stroke="white" stroke-width="18" rx="25" ry="25" opacity="0.95"/>
+
+  <!-- Hand - Thumb -->
+  <ellipse cx="260" cy="420" rx="45" ry="90" fill="white" transform="rotate(-25 260 420)"/>
+
+  <!-- Hand - Fingers -->
+  <ellipse cx="520" cy="380" rx="35" ry="110" fill="white"/>
+  <ellipse cx="620" cy="380" rx="35" ry="110" fill="white"/>
+
+  <!-- Flip arrow (curved path) -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="white" />
+    </marker>
+  </defs>
+
+  <!-- Curved arrow for flip motion -->
+  <path d="M 750 350 Q 850 250 920 150"
+        fill="none"
+        stroke="white"
+        stroke-width="20"
+        stroke-linecap="round"
+        marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow head (triangle) -->
+  <polygon points="920,150 880,180 900,220" fill="white"/>
+</svg>
