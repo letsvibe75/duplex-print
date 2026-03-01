@@ -244,14 +244,43 @@ Initial commit: DuplexPrint iOS app
 
 ---
 
-## Conclusion
+## Latest Updates (2026-03-01 - v1.1)
 
-The DuplexPrint iOS application has been successfully completed and published to GitHub. The application provides a complete solution for manual duplex printing, with proper handling of both local and iCloud documents, professional UI design, multi-language support, and robust error handling. The project demonstrates production-ready iOS development practices with clean architecture, proper resource management, and comprehensive testing.
+### Improvements Made
 
-**Project Status:** ✅ **COMPLETE**
+1. **URL File Access Handling**
+   - Fixed issue where files from other apps (e.g., WeChat) caused "security scoped access failed" errors
+   - Now handles three URL types correctly:
+     - iCloud files (security-scoped access)
+     - Local files (standard access)
+     - Temporary URLs from other apps (direct read)
+   - Removed overly strict error checking for missing security access
+
+2. **Done View UI Enhancement**
+   - Moved back button from content card to top-left corner navigation bar
+   - Styled as circular button (40x40) matching language toggle button design
+   - Uses `chevron.left` icon (standard iOS back arrow)
+   - Button only displays in done state, maintaining clean layout in other states
+   - Creates perfect symmetry with language toggle on right side
+   - Removed old gray text-based back button that disrupted layout
+
+### GitHub Commits
+- Commit 2: "Fix: Improve URL file access handling and enhance done view UI"
+  - Better error handling for different URL types
+  - Professional navigation UI improvements
+  - Cleaner, more symmetric button layout
 
 ---
 
-*Report Generated: 2026-03-01*
+## Conclusion
+
+The DuplexPrint iOS application has been successfully completed, published to GitHub, and continuously improved. The application provides a complete solution for manual duplex printing, with proper handling of files from multiple sources (local, iCloud, other apps), professional UI design, multi-language support, and robust error handling. The project demonstrates production-ready iOS development practices with clean architecture, proper resource management, and comprehensive testing.
+
+**Project Status:** ✅ **COMPLETE & ENHANCED**
+
+---
+
+*Last Updated: 2026-03-01*
 *Developer: Claude Code*
 *Repository: https://github.com/letsvibe75/duplex-print*
+*Commits: 2*
